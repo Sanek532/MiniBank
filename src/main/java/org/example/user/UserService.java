@@ -38,6 +38,11 @@ public class UserService {
         return user;
     }
 
+    public Optional<User> findUserById(int userId) {
+
+        return Optional.ofNullable(userMap.get(userId));
+    }
+
     public List<User> showAllUsers() {
         return new ArrayList<>(userMap.values());
     }

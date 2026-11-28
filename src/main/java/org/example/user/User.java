@@ -1,6 +1,7 @@
 package org.example.user;
 
 import org.example.account.Account;
+import org.example.account.AccountProperties;
 
 import java.util.List;
 
@@ -32,7 +33,16 @@ public class User {
         return "User{" +
                 "id=" + id +
                 ", login=" + login +
-                ", accountList=" + accountList +
+                ", accountList=" + userAccountsToString() +
                 "}";
+    }
+
+    private String userAccountsToString() {
+        String userAccounts = "";
+        for (Account account : accountList) {
+            userAccounts += account.toString();
+        }
+
+        return userAccounts;
     }
 }
