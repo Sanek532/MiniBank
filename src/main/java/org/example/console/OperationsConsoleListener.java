@@ -48,6 +48,9 @@ public class OperationsConsoleListener {
         try {
             var processor = processorMap.get(commandOperationType);
             processor.processOperation();
+            if (commandOperationType == ConsoleOperationType.EXIT) {
+                this.isRunning = false;
+            }
         } catch (Exception e) {
             System.out.printf(
                     "Ошибка выполнения команды %s: Ошибка=%s%n", commandOperationType, e.getMessage()
